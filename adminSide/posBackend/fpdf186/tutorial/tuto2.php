@@ -6,6 +6,7 @@ class PDF extends FPDF
 // Page header
 function Header()
 {
+	error_log(sprintf('>>> Entering Header()'));
 	// Logo
 	$this->Image('logo.png',10,6,30);
 	// Arial bold 15
@@ -16,17 +17,20 @@ function Header()
 	$this->Cell(30,10,'Title',1,0,'C');
 	// Line break
 	$this->Ln(20);
+	error_log(sprintf('<<< Exiting Header()'));
 }
 
 // Page footer
 function Footer()
 {
+	error_log(sprintf('>>> Entering Footer()'));
 	// Position at 1.5 cm from bottom
 	$this->SetY(-15);
 	// Arial italic 8
 	$this->SetFont('Arial','I',8);
 	// Page number
 	$this->Cell(0,10,'Page '.$this->PageNo().'/{nb}',0,0,'C');
+	error_log(sprintf('<<< Exiting Footer()'));
 }
 }
 

@@ -3,9 +3,11 @@ require('../posBackend/fpdf186/fpdf.php'); // Include the FPDF library
 // Include your database configuration
 require_once '../config.php';
 function executeQuery($link, $sql) {
+	error_log(sprintf('>>> Entering executeQuery($link=%s,$sql=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($sql) ? $sql : gettype($sql)));
     $result = $link->query($sql);
     if ($result === false) {
         echo "Error: " . $link->error;
+	error_log(sprintf('<<< Exiting executeQuery($link=%s,$sql=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($sql) ? $sql : gettype($sql)));
         return null;
     }
     return $result;
@@ -14,40 +16,50 @@ function executeQuery($link, $sql) {
 // Function to retrieve revenue breakdown by item category
 // Function to retrieve revenue breakdown by item category
 function getCategoryRevenue($link, $sql) {
+	error_log(sprintf('>>> Entering getCategoryRevenue($link=%s,$sql=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($sql) ? $sql : gettype($sql)));
     return executeQuery($link, $sql);
 }
 class PDF extends FPDF
 {
     function Header()
     {
+		error_log(sprintf('>>> Entering Header()'));
         $this->SetFont('Arial', 'B', 20);
         $this->Cell(0, 10, "Johnny's Dining & Bar Report", 0, 1, 'C');
         $this->Ln(6); // Decreased spacing here
+		error_log(sprintf('<<< Exiting Header()'));
     }
 
     function Footer()
     {
+		error_log(sprintf('>>> Entering Footer()'));
         $this->SetY(-15);
         $this->SetFont('Arial', 'I', 8);
         $this->Cell(0, 10, 'Page ' . $this->PageNo(), 0, 0, 'C');
+		error_log(sprintf('<<< Exiting Footer()'));
     }
 
     function ChapterTitle($title)
     {
+		error_log(sprintf('>>> Entering ChapterTitle($title=%s)', is_scalar($title) ? $title : gettype($title)));
         $this->SetFont('Arial', 'B', 12);
         $this->Cell(0, 10, $title, 0, 1, 'L');
         $this->Ln(2); // Decreased spacing here
+		error_log(sprintf('<<< Exiting ChapterTitle($title=%s)', is_scalar($title) ? $title : gettype($title)));
     }
 
     function ChapterBody($body)
     {
+		error_log(sprintf('>>> Entering ChapterBody($body=%s)', is_scalar($body) ? $body : gettype($body)));
         $this->SetFont('Arial', '', 12);
         $this->MultiCell(0, 6, $body); // Decreased line height here
         $this->Ln(2); // Decreased spacing here
+		error_log(sprintf('<<< Exiting ChapterBody($body=%s)', is_scalar($body) ? $body : gettype($body)));
     }
 
     function CustomTable($header, $data)
     {
+		error_log(sprintf('>>> Entering CustomTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
         // Column widths
         $w = array(90, 90);
         
@@ -60,6 +72,7 @@ class PDF extends FPDF
         $this->Ln();
         
         // Data
+		error_log(sprintf('<<< Exiting CustomTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
         $this->SetFont('Arial', '');
         foreach ($data as $row) {
             for ($i = 0; $i < count($row); $i++) {
@@ -71,6 +84,7 @@ class PDF extends FPDF
     
     function CustomTableThreeColumn($header, $data)
     {
+		error_log(sprintf('>>> Entering CustomTableThreeColumn($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
         $this->SetFont('Arial', 'B', 12);
         foreach ($header as $col) {
             $this->Cell(50, 10, $col, 1);
@@ -84,10 +98,12 @@ class PDF extends FPDF
             }
             $this->Ln();
         }
+		error_log(sprintf('<<< Exiting CustomTableThreeColumn($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
     }
     
     function CustomTableFourColumn($header, $data)
 {
+	error_log(sprintf('>>> Entering CustomTableFourColumn($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
     $columnWidths = array(30, 40, 50, 70); // Adjust the column widths as needed
 
     $this->SetFont('Arial', 'B', 12);
@@ -96,6 +112,7 @@ class PDF extends FPDF
     }
     $this->Ln();
 
+	error_log(sprintf('<<< Exiting CustomTableFourColumn($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
     $this->SetFont('Arial', '', 12);
     foreach ($data as $row) {
         for ($i = 0; $i < count($row); $i++) {

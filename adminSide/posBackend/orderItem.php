@@ -9,14 +9,18 @@ $bill_id = $_GET['bill_id'];
 $table_id = $_GET['table_id'];
 
 function createNewBillRecord($table_id) {
+	error_log(sprintf('>>> Entering createNewBillRecord($table_id=%s)', is_scalar($table_id) ? $table_id : gettype($table_id)));
     global $link; // Assuming $link is your database connection
     
     $bill_time = date('Y-m-d H:i:s');
     
+	$__logStart = microtime(true);
     $insert_query = "INSERT INTO Bills (table_id, bill_time) VALUES ('$table_id', '$bill_time')";
     if ($link->query($insert_query) === TRUE) {
+		error_log(sprintf('createNewBillRecord($table_id)=%s: database query executed in %s ms', is_scalar($table_id) ? $table_id : gettype($table_id), round((microtime(true) - $__logStart) * 1000)));
         return $link->insert_id; // Return the newly inserted bill_id
     } else {
+	error_log(sprintf('<<< Exiting createNewBillRecord($table_id=%s)', is_scalar($table_id) ? $table_id : gettype($table_id)));
         return false;
     }
 }

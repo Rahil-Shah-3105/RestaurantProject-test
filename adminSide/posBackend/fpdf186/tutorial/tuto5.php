@@ -6,17 +6,20 @@ class PDF extends FPDF
 // Load data
 function LoadData($file)
 {
+	error_log(sprintf('>>> Entering LoadData($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Read file lines
 	$lines = file($file);
 	$data = array();
 	foreach($lines as $line)
 		$data[] = explode(';',trim($line));
+	error_log(sprintf('<<< Exiting LoadData($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	return $data;
 }
 
 // Simple table
 function BasicTable($header, $data)
 {
+	error_log(sprintf('>>> Entering BasicTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 	// Header
 	foreach($header as $col)
 		$this->Cell(40,7,$col,1);
@@ -28,11 +31,13 @@ function BasicTable($header, $data)
 			$this->Cell(40,6,$col,1);
 		$this->Ln();
 	}
+	error_log(sprintf('<<< Exiting BasicTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 }
 
 // Better table
 function ImprovedTable($header, $data)
 {
+	error_log(sprintf('>>> Entering ImprovedTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 	// Column widths
 	$w = array(40, 35, 40, 45);
 	// Header
@@ -50,11 +55,13 @@ function ImprovedTable($header, $data)
 	}
 	// Closing line
 	$this->Cell(array_sum($w),0,'','T');
+	error_log(sprintf('<<< Exiting ImprovedTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 }
 
 // Colored table
 function FancyTable($header, $data)
 {
+	error_log(sprintf('>>> Entering FancyTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 	// Colors, line width and bold font
 	$this->SetFillColor(255,0,0);
 	$this->SetTextColor(255);
@@ -83,6 +90,7 @@ function FancyTable($header, $data)
 	}
 	// Closing line
 	$this->Cell(array_sum($w),0,'','T');
+	error_log(sprintf('<<< Exiting FancyTable($header=%s,$data=%s)', is_scalar($header) ? $header : gettype($header), is_scalar($data) ? $data : gettype($data)));
 }
 }
 

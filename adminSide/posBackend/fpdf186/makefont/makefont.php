@@ -11,6 +11,7 @@ require('ttfparser.php');
 
 function Message($txt, $severity='')
 {
+	error_log(sprintf('>>> Entering Message($txt=%s,$severity=%s)', is_scalar($txt) ? $txt : gettype($txt), is_scalar($severity) ? $severity : gettype($severity)));
 	if(PHP_SAPI=='cli')
 	{
 		if($severity)
@@ -23,26 +24,34 @@ function Message($txt, $severity='')
 			echo "<b>$severity</b>: ";
 		echo "$txt<br>";
 	}
+	error_log(sprintf('<<< Exiting Message($txt=%s,$severity=%s)', is_scalar($txt) ? $txt : gettype($txt), is_scalar($severity) ? $severity : gettype($severity)));
 }
 
 function Notice($txt)
 {
+	error_log(sprintf('>>> Entering Notice($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 	Message($txt, 'Notice');
+	error_log(sprintf('<<< Exiting Notice($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 }
 
 function Warning($txt)
 {
+	error_log(sprintf('>>> Entering Warning($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 	Message($txt, 'Warning');
+	error_log(sprintf('<<< Exiting Warning($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 }
 
 function Error($txt)
 {
+	error_log(sprintf('>>> Entering Error($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 	Message($txt, 'Error');
 	exit;
+	error_log(sprintf('<<< Exiting Error($txt=%s)', is_scalar($txt) ? $txt : gettype($txt)));
 }
 
 function LoadMap($enc)
 {
+	error_log(sprintf('>>> Entering LoadMap($enc=%s)', is_scalar($enc) ? $enc : gettype($enc)));
 	$file = dirname(__FILE__).'/'.strtolower($enc).'.map';
 	$a = file($file);
 	if(empty($a))
@@ -56,11 +65,13 @@ function LoadMap($enc)
 		$name = $e[2];
 		$map[$c] = array('uv'=>$uv, 'name'=>$name);
 	}
+	error_log(sprintf('<<< Exiting LoadMap($enc=%s)', is_scalar($enc) ? $enc : gettype($enc)));
 	return $map;
 }
 
 function GetInfoFromTrueType($file, $embed, $subset, $map)
 {
+	error_log(sprintf('>>> Entering GetInfoFromTrueType($file=%s,$embed=%s,$subset=%s,$map=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset), is_scalar($map) ? $map : gettype($map)));
 	// Return information from a TrueType font
 	try
 	{
@@ -69,6 +80,7 @@ function GetInfoFromTrueType($file, $embed, $subset, $map)
 	}
 	catch(Exception $e)
 	{
+		error_log(sprintf('Exception in GetInfoFromTrueType($file=%s,$embed=%s,$subset=%s,$map=%s): %s', is_scalar($file) ? $file : gettype($file), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset), is_scalar($map) ? $map : gettype($map), $e->getMessage()));
 		Error($e->getMessage());
 	}
 	if($embed)
@@ -118,11 +130,13 @@ function GetInfoFromTrueType($file, $embed, $subset, $map)
 		}
 	}
 	$info['Widths'] = $widths;
+	error_log(sprintf('<<< Exiting GetInfoFromTrueType($file=%s,$embed=%s,$subset=%s,$map=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset), is_scalar($map) ? $map : gettype($map)));
 	return $info;
 }
 
 function GetInfoFromType1($file, $embed, $map)
 {
+	error_log(sprintf('>>> Entering GetInfoFromType1($file=%s,$embed=%s,$map=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($embed) ? $embed : gettype($embed), is_scalar($map) ? $map : gettype($map)));
 	// Return information from a Type1 font
 	if($embed)
 	{
@@ -212,11 +226,13 @@ function GetInfoFromType1($file, $embed, $map)
 		}
 	}
 	$info['Widths'] = $widths;
+	error_log(sprintf('<<< Exiting GetInfoFromType1($file=%s,$embed=%s,$map=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($embed) ? $embed : gettype($embed), is_scalar($map) ? $map : gettype($map)));
 	return $info;
 }
 
 function MakeFontDescriptor($info)
 {
+	error_log(sprintf('>>> Entering MakeFontDescriptor($info=%s)', is_scalar($info) ? $info : gettype($info)));
 	// Ascent
 	$fd = "array('Ascent'=>".$info['Ascender'];
 	// Descent
@@ -249,9 +265,12 @@ function MakeFontDescriptor($info)
 	$fd .= ",'StemV'=>".$stemv;
 	// MissingWidth
 	$fd .= ",'MissingWidth'=>".$info['MissingWidth'].')';
+	error_log(sprintf('<<< Exiting MakeFontDescriptor($info=%s)', is_scalar($info) ? $info : gettype($info)));
 	return $fd;
 }
 
+error_log(sprintf('>>> Entering MakeWidthArray($widths=%s)', is_scalar($widths) ? $widths : gettype($widths)));
+error_log(sprintf('<<< Exiting MakeWidthArray($widths=%s)', is_scalar($widths) ? $widths : gettype($widths)));
 function MakeWidthArray($widths)
 {
 	$s = "array(\n\t";
@@ -277,6 +296,7 @@ function MakeWidthArray($widths)
 
 function MakeFontEncoding($map)
 {
+	error_log(sprintf('>>> Entering MakeFontEncoding($map=%s)', is_scalar($map) ? $map : gettype($map)));
 	// Build differences from reference encoding
 	$ref = LoadMap('cp1252');
 	$s = '';
@@ -291,11 +311,13 @@ function MakeFontEncoding($map)
 			$s .= '/'.$map[$c]['name'].' ';
 		}
 	}
+	error_log(sprintf('<<< Exiting MakeFontEncoding($map=%s)', is_scalar($map) ? $map : gettype($map)));
 	return rtrim($s);
 }
 
 function MakeUnicodeArray($map)
 {
+	error_log(sprintf('>>> Entering MakeUnicodeArray($map=%s)', is_scalar($map) ? $map : gettype($map)));
 	// Build mapping to Unicode values
 	$ranges = array();
 	foreach($map as $c=>$v)
@@ -336,20 +358,24 @@ function MakeUnicodeArray($map)
 			$s .= $range[2];
 	}
 	$s .= ')';
+	error_log(sprintf('<<< Exiting MakeUnicodeArray($map=%s)', is_scalar($map) ? $map : gettype($map)));
 	return $s;
 }
 
 function SaveToFile($file, $s, $mode)
 {
+	error_log(sprintf('>>> Entering SaveToFile($file=%s,$s=%s,$mode=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($s) ? $s : gettype($s), is_scalar($mode) ? $mode : gettype($mode)));
 	$f = fopen($file, 'w'.$mode);
 	if(!$f)
 		Error('Can\'t write to file '.$file);
 	fwrite($f, $s);
 	fclose($f);
+	error_log(sprintf('<<< Exiting SaveToFile($file=%s,$s=%s,$mode=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($s) ? $s : gettype($s), is_scalar($mode) ? $mode : gettype($mode)));
 }
 
 function MakeDefinitionFile($file, $type, $enc, $embed, $subset, $map, $info)
 {
+	error_log(sprintf('>>> Entering MakeDefinitionFile($file=%s,$type=%s,$enc=%s,$embed=%s,$subset=%s,$map=%s,$info=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($type) ? $type : gettype($type), is_scalar($enc) ? $enc : gettype($enc), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset), is_scalar($map) ? $map : gettype($map), is_scalar($info) ? $info : gettype($info)));
 	$s = "<?php\n";
 	$s .= '$type = \''.$type."';\n";
 	$s .= '$name = \''.$info['FontName']."';\n";
@@ -379,10 +405,12 @@ function MakeDefinitionFile($file, $type, $enc, $embed, $subset, $map, $info)
 	}
 	$s .= "?>\n";
 	SaveToFile($file, $s, 't');
+	error_log(sprintf('<<< Exiting MakeDefinitionFile($file=%s,$type=%s,$enc=%s,$embed=%s,$subset=%s,$map=%s,$info=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($type) ? $type : gettype($type), is_scalar($enc) ? $enc : gettype($enc), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset), is_scalar($map) ? $map : gettype($map), is_scalar($info) ? $info : gettype($info)));
 }
 
 function MakeFont($fontfile, $enc='cp1252', $embed=true, $subset=true)
 {
+	error_log(sprintf('>>> Entering MakeFont($fontfile=%s,$enc=%s,$embed=%s,$subset=%s)', is_scalar($fontfile) ? $fontfile : gettype($fontfile), is_scalar($enc) ? $enc : gettype($enc), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset)));
 	// Generate a font definition file
 	if(!file_exists($fontfile))
 		Error('Font file not found: '.$fontfile);
@@ -421,6 +449,7 @@ function MakeFont($fontfile, $enc='cp1252', $embed=true, $subset=true)
 
 	MakeDefinitionFile($basename.'.php', $type, $enc, $embed, $subset, $map, $info);
 	Message('Font definition file generated: '.$basename.'.php');
+	error_log(sprintf('<<< Exiting MakeFont($fontfile=%s,$enc=%s,$embed=%s,$subset=%s)', is_scalar($fontfile) ? $fontfile : gettype($fontfile), is_scalar($enc) ? $enc : gettype($enc), is_scalar($embed) ? $embed : gettype($embed), is_scalar($subset) ? $subset : gettype($subset)));
 }
 
 if(PHP_SAPI=='cli')

@@ -6,13 +6,17 @@ $reservation_id = $_GET['reservation_id'] ?? 1;
 
 // Function to fetch reservation information by reservation ID
 function getReservationInfoById($link, $reservation_id) {
+	error_log(sprintf('>>> Entering getReservationInfoById($link=%s,$reservation_id=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($reservation_id) ? $reservation_id : gettype($reservation_id)));
     $query = "SELECT * FROM Reservations WHERE reservation_id='$reservation_id'";
     $result = mysqli_query($link, $query);
 
+	error_log(sprintf('getReservationInfoById($link,$reservation_id)=%s,%s: find query executed in %s ms', is_scalar($link) ? $link : gettype($link), is_scalar($reservation_id) ? $reservation_id : gettype($reservation_id), round((microtime(true) - $__logStart) * 1000)));
+	error_log(sprintf('getReservationInfoById($link=%s,$reservation_id=%s): reservation_id → %s', is_scalar($link) ? $link : gettype($link), is_scalar($reservation_id) ? $reservation_id : gettype($reservation_id), is_scalar($reservation_id) ? $reservation_id : gettype($reservation_id)));
     if ($result) {
         $reservationInfo = mysqli_fetch_assoc($result);
         return $reservationInfo;
     } else {
+		error_log(sprintf('<<< Exiting getReservationInfoById($link=%s,$reservation_id=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($reservation_id) ? $reservation_id : gettype($reservation_id)));
         return null;
     }
 }
@@ -24,6 +28,7 @@ if ($reservationInfo) {
     // Create a PDF using FPDF
     class PDF extends FPDF {
         function Header() {
+			error_log(sprintf('>>> Entering Header()'));
             // Set font and size for the logo text
             $this->SetFont('Arial', 'B', 20);
 
@@ -42,6 +47,7 @@ if ($reservationInfo) {
             // Set font and size for "Reservation Information" text
             $this->SetFont('Arial', 'B', 16);
             $this->Cell(0, 10, 'Reservation Information', 1, 1, 'C');
+			error_log(sprintf('<<< Exiting Header()'));
         }
     }
 

@@ -18,19 +18,24 @@ $input_password = $password_err = $password = "";
 
 // Function to get the next available account ID
 function getNextAvailableAccountID($conn) {
+	error_log(sprintf('>>> Entering getNextAvailableAccountID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     $sql = "SELECT MAX(account_id) as max_account_id FROM Accounts";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     $next_account_id = $row['max_account_id'] + 1;
+	error_log(sprintf('<<< Exiting getNextAvailableAccountID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     return $next_account_id;
 }
 
 // Function to get the next available Member ID
 function getNextAvailableMemberID($conn) {
+	error_log(sprintf('>>> Entering getNextAvailableMemberID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     $sql = "SELECT MAX(member_id) as max_member_id FROM Memberships";
     $result = mysqli_query($conn, $sql);
+	error_log(sprintf('getNextAvailableMemberID($conn)=%s: find query executed in %s ms', is_scalar($conn) ? $conn : gettype($conn), round((microtime(true) - $__logStart) * 1000)));
     $row = mysqli_fetch_assoc($result);
     $next_member_id = $row['max_member_id'] + 1;
+	error_log(sprintf('<<< Exiting getNextAvailableMemberID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     return $next_member_id;
 }
 

@@ -276,14 +276,17 @@
   $(document).ready(function(){
     // Function to filter menu items based on search input
     function filterMenuItems(searchTerm) {
+	error_log(sprintf('>>> Entering filterMenuItems(searchTerm=%s)', is_scalar($searchTerm) ? $searchTerm : gettype($searchTerm)));
       $(".item-name").each(function() {
         var itemName = $(this).text().toLowerCase();
+		error_log(sprintf('filterMenuItems(searchTerm=%s): itemName → %s', is_scalar($searchTerm) ? $searchTerm : gettype($searchTerm), is_scalar($itemName) ? $itemName : gettype($itemName)));
         if (itemName.includes(searchTerm)) {
           $(this).closest(".msg").show();
         } else {
           $(this).closest(".msg").hide();
         }
       });
+	error_log(sprintf('<<< Exiting filterMenuItems(searchTerm=%s)', is_scalar($searchTerm) ? $searchTerm : gettype($searchTerm)));
     }
     
     // Search button click event
