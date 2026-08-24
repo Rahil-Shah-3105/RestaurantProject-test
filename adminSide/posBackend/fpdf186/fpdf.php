@@ -74,6 +74,7 @@ protected $PDFVersion;         // PDF version number
 
 function __construct($orientation='P', $unit='mm', $size='A4')
 {
+	error_log(sprintf('>>> Entering __construct($orientation=%s,$unit=%s,$size=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($unit) ? $unit : gettype($unit), is_scalar($size) ? $size : gettype($size)));
 	// Initialization of properties
 	$this->state = 0;
 	$this->page = 0;
@@ -163,48 +164,60 @@ function __construct($orientation='P', $unit='mm', $size='A4')
 	$this->metadata = array('Producer'=>'FPDF '.self::VERSION);
 	// Set default PDF version number
 	$this->PDFVersion = '1.3';
+	error_log(sprintf('<<< Exiting __construct($orientation=%s,$unit=%s,$size=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($unit) ? $unit : gettype($unit), is_scalar($size) ? $size : gettype($size)));
 }
 
 function SetMargins($left, $top, $right=null)
 {
+	error_log(sprintf('>>> Entering SetMargins($left=%s,$top=%s,$right=%s)', is_scalar($left) ? $left : gettype($left), is_scalar($top) ? $top : gettype($top), is_scalar($right) ? $right : gettype($right)));
 	// Set left, top and right margins
 	$this->lMargin = $left;
 	$this->tMargin = $top;
 	if($right===null)
 		$right = $left;
 	$this->rMargin = $right;
+	error_log(sprintf('<<< Exiting SetMargins($left=%s,$top=%s,$right=%s)', is_scalar($left) ? $left : gettype($left), is_scalar($top) ? $top : gettype($top), is_scalar($right) ? $right : gettype($right)));
 }
 
 function SetLeftMargin($margin)
 {
+	error_log(sprintf('>>> Entering SetLeftMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 	// Set left margin
 	$this->lMargin = $margin;
 	if($this->page>0 && $this->x<$margin)
 		$this->x = $margin;
+		error_log(sprintf('<<< Exiting SetLeftMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 }
 
 function SetTopMargin($margin)
 {
+	error_log(sprintf('>>> Entering SetTopMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 	// Set top margin
 	$this->tMargin = $margin;
+	error_log(sprintf('<<< Exiting SetTopMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 }
 
 function SetRightMargin($margin)
 {
+	error_log(sprintf('>>> Entering SetRightMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 	// Set right margin
 	$this->rMargin = $margin;
+	error_log(sprintf('<<< Exiting SetRightMargin($margin=%s)', is_scalar($margin) ? $margin : gettype($margin)));
 }
 
 function SetAutoPageBreak($auto, $margin=0)
 {
+	error_log(sprintf('>>> Entering SetAutoPageBreak($auto=%s,$margin=%s)', is_scalar($auto) ? $auto : gettype($auto), is_scalar($margin) ? $margin : gettype($margin)));
 	// Set auto page break mode and triggering margin
 	$this->AutoPageBreak = $auto;
 	$this->bMargin = $margin;
 	$this->PageBreakTrigger = $this->h-$margin;
+	error_log(sprintf('<<< Exiting SetAutoPageBreak($auto=%s,$margin=%s)', is_scalar($auto) ? $auto : gettype($auto), is_scalar($margin) ? $margin : gettype($margin)));
 }
 
 function SetDisplayMode($zoom, $layout='default')
 {
+	error_log(sprintf('>>> Entering SetDisplayMode($zoom=%s,$layout=%s)', is_scalar($zoom) ? $zoom : gettype($zoom), is_scalar($layout) ? $layout : gettype($layout)));
 	// Set display mode in viewer
 	if($zoom=='fullpage' || $zoom=='fullwidth' || $zoom=='real' || $zoom=='default' || !is_string($zoom))
 		$this->ZoomMode = $zoom;
@@ -214,61 +227,80 @@ function SetDisplayMode($zoom, $layout='default')
 		$this->LayoutMode = $layout;
 	else
 		$this->Error('Incorrect layout display mode: '.$layout);
+		error_log(sprintf('<<< Exiting SetDisplayMode($zoom=%s,$layout=%s)', is_scalar($zoom) ? $zoom : gettype($zoom), is_scalar($layout) ? $layout : gettype($layout)));
 }
 
 function SetCompression($compress)
 {
+	error_log(sprintf('>>> Entering SetCompression($compress=%s)', is_scalar($compress) ? $compress : gettype($compress)));
 	// Set page compression
 	if(function_exists('gzcompress'))
 		$this->compress = $compress;
 	else
 		$this->compress = false;
+		error_log(sprintf('<<< Exiting SetCompression($compress=%s)', is_scalar($compress) ? $compress : gettype($compress)));
 }
 
 function SetTitle($title, $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering SetTitle($title=%s,$isUTF8=%s)', is_scalar($title) ? $title : gettype($title), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Title of document
 	$this->metadata['Title'] = $isUTF8 ? $title : $this->_UTF8encode($title);
+	error_log(sprintf('<<< Exiting SetTitle($title=%s,$isUTF8=%s)', is_scalar($title) ? $title : gettype($title), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 }
 
 function SetAuthor($author, $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering SetAuthor($author=%s,$isUTF8=%s)', is_scalar($author) ? $author : gettype($author), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Author of document
 	$this->metadata['Author'] = $isUTF8 ? $author : $this->_UTF8encode($author);
+	error_log(sprintf('<<< Exiting SetAuthor($author=%s,$isUTF8=%s)', is_scalar($author) ? $author : gettype($author), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 }
 
 function SetSubject($subject, $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering SetSubject($subject=%s,$isUTF8=%s)', is_scalar($subject) ? $subject : gettype($subject), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Subject of document
 	$this->metadata['Subject'] = $isUTF8 ? $subject : $this->_UTF8encode($subject);
+	error_log(sprintf('<<< Exiting SetSubject($subject=%s,$isUTF8=%s)', is_scalar($subject) ? $subject : gettype($subject), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 }
 
 function SetKeywords($keywords, $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering SetKeywords($keywords=%s,$isUTF8=%s)', is_scalar($keywords) ? $keywords : gettype($keywords), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Keywords of document
 	$this->metadata['Keywords'] = $isUTF8 ? $keywords : $this->_UTF8encode($keywords);
+	error_log(sprintf('<<< Exiting SetKeywords($keywords=%s,$isUTF8=%s)', is_scalar($keywords) ? $keywords : gettype($keywords), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 }
 
 function SetCreator($creator, $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering SetCreator($creator=%s,$isUTF8=%s)', is_scalar($creator) ? $creator : gettype($creator), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Creator of document
 	$this->metadata['Creator'] = $isUTF8 ? $creator : $this->_UTF8encode($creator);
+	error_log(sprintf('<<< Exiting SetCreator($creator=%s,$isUTF8=%s)', is_scalar($creator) ? $creator : gettype($creator), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 }
 
 function AliasNbPages($alias='{nb}')
 {
 	// Define an alias for total number of pages
+	error_log(sprintf('>>> Entering AliasNbPages($alias=%s)', is_scalar($alias) ? $alias : gettype($alias)));
 	$this->AliasNbPages = $alias;
+	error_log(sprintf('<<< Exiting AliasNbPages($alias=%s)', is_scalar($alias) ? $alias : gettype($alias)));
 }
 
 function Error($msg)
 {
+	error_log(sprintf('>>> Entering Error($msg=%s)', is_scalar($msg) ? $msg : gettype($msg)));
 	// Fatal error
+	error_log(sprintf('<<< Exiting Error($msg=%s)', is_scalar($msg) ? $msg : gettype($msg)));
+	error_log(sprintf('Throwing Exception from Error($msg=%s)', is_scalar($msg) ? $msg : gettype($msg)));
 	throw new Exception('FPDF error: '.$msg);
 }
 
 function Close()
 {
+	error_log(sprintf('>>> Entering Close()'));
 	// Terminate document
 	if($this->state==3)
 		return;
@@ -282,10 +314,12 @@ function Close()
 	$this->_endpage();
 	// Close document
 	$this->_enddoc();
+	error_log(sprintf('<<< Exiting Close()'));
 }
 
 function AddPage($orientation='', $size='', $rotation=0)
 {
+	error_log(sprintf('>>> Entering AddPage($orientation=%s,$size=%s,$rotation=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($size) ? $size : gettype($size), is_scalar($rotation) ? $rotation : gettype($rotation)));
 	// Start a new page
 	if($this->state==3)
 		$this->Error('The document is closed');
@@ -351,26 +385,34 @@ function AddPage($orientation='', $size='', $rotation=0)
 	}
 	$this->TextColor = $tc;
 	$this->ColorFlag = $cf;
+	error_log(sprintf('<<< Exiting AddPage($orientation=%s,$size=%s,$rotation=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($size) ? $size : gettype($size), is_scalar($rotation) ? $rotation : gettype($rotation)));
 }
 
 function Header()
 {
+	error_log(sprintf('>>> Entering Header()'));
 	// To be implemented in your own inherited class
+	error_log(sprintf('<<< Exiting Header()'));
 }
 
 function Footer()
 {
+	error_log(sprintf('>>> Entering Footer()'));
 	// To be implemented in your own inherited class
+	error_log(sprintf('<<< Exiting Footer()'));
 }
 
 function PageNo()
 {
+	error_log(sprintf('>>> Entering PageNo()'));
 	// Get current page number
+	error_log(sprintf('<<< Exiting PageNo()'));
 	return $this->page;
 }
 
 function SetDrawColor($r, $g=null, $b=null)
 {
+	error_log(sprintf('>>> Entering SetDrawColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 	// Set color for all stroking operations
 	if(($r==0 && $g==0 && $b==0) || $g===null)
 		$this->DrawColor = sprintf('%.3F G',$r/255);
@@ -378,10 +420,12 @@ function SetDrawColor($r, $g=null, $b=null)
 		$this->DrawColor = sprintf('%.3F %.3F %.3F RG',$r/255,$g/255,$b/255);
 	if($this->page>0)
 		$this->_out($this->DrawColor);
+		error_log(sprintf('<<< Exiting SetDrawColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 }
 
 function SetFillColor($r, $g=null, $b=null)
 {
+	error_log(sprintf('>>> Entering SetFillColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 	// Set color for all filling operations
 	if(($r==0 && $g==0 && $b==0) || $g===null)
 		$this->FillColor = sprintf('%.3F g',$r/255);
@@ -390,20 +434,24 @@ function SetFillColor($r, $g=null, $b=null)
 	$this->ColorFlag = ($this->FillColor!=$this->TextColor);
 	if($this->page>0)
 		$this->_out($this->FillColor);
+		error_log(sprintf('<<< Exiting SetFillColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 }
 
 function SetTextColor($r, $g=null, $b=null)
 {
+	error_log(sprintf('>>> Entering SetTextColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 	// Set color for text
 	if(($r==0 && $g==0 && $b==0) || $g===null)
 		$this->TextColor = sprintf('%.3F g',$r/255);
 	else
 		$this->TextColor = sprintf('%.3F %.3F %.3F rg',$r/255,$g/255,$b/255);
 	$this->ColorFlag = ($this->FillColor!=$this->TextColor);
+	error_log(sprintf('<<< Exiting SetTextColor($r=%s,$g=%s,$b=%s)', is_scalar($r) ? $r : gettype($r), is_scalar($g) ? $g : gettype($g), is_scalar($b) ? $b : gettype($b)));
 }
 
 function GetStringWidth($s)
 {
+	error_log(sprintf('>>> Entering GetStringWidth($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Get width of a string in the current font
 	$cw = $this->CurrentFont['cw'];
 	$w = 0;
@@ -411,25 +459,31 @@ function GetStringWidth($s)
 	$l = strlen($s);
 	for($i=0;$i<$l;$i++)
 		$w += $cw[$s[$i]];
+	error_log(sprintf('<<< Exiting GetStringWidth($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	return $w*$this->FontSize/1000;
 }
 
 function SetLineWidth($width)
 {
+	error_log(sprintf('>>> Entering SetLineWidth($width=%s)', is_scalar($width) ? $width : gettype($width)));
 	// Set line width
 	$this->LineWidth = $width;
 	if($this->page>0)
 		$this->_out(sprintf('%.2F w',$width*$this->k));
+		error_log(sprintf('<<< Exiting SetLineWidth($width=%s)', is_scalar($width) ? $width : gettype($width)));
 }
 
 function Line($x1, $y1, $x2, $y2)
 {
+	error_log(sprintf('>>> Entering Line($x1=%s,$y1=%s,$x2=%s,$y2=%s)', is_scalar($x1) ? $x1 : gettype($x1), is_scalar($y1) ? $y1 : gettype($y1), is_scalar($x2) ? $x2 : gettype($x2), is_scalar($y2) ? $y2 : gettype($y2)));
 	// Draw a line
 	$this->_out(sprintf('%.2F %.2F m %.2F %.2F l S',$x1*$this->k,($this->h-$y1)*$this->k,$x2*$this->k,($this->h-$y2)*$this->k));
+	error_log(sprintf('<<< Exiting Line($x1=%s,$y1=%s,$x2=%s,$y2=%s)', is_scalar($x1) ? $x1 : gettype($x1), is_scalar($y1) ? $y1 : gettype($y1), is_scalar($x2) ? $x2 : gettype($x2), is_scalar($y2) ? $y2 : gettype($y2)));
 }
 
 function Rect($x, $y, $w, $h, $style='')
 {
+	error_log(sprintf('>>> Entering Rect($x=%s,$y=%s,$w=%s,$h=%s,$style=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($style) ? $style : gettype($style)));
 	// Draw a rectangle
 	if($style=='F')
 		$op = 'f';
@@ -438,6 +492,7 @@ function Rect($x, $y, $w, $h, $style='')
 	else
 		$op = 'S';
 	$this->_out(sprintf('%.2F %.2F %.2F %.2F re %s',$x*$this->k,($this->h-$y)*$this->k,$w*$this->k,-$h*$this->k,$op));
+	error_log(sprintf('<<< Exiting Rect($x=%s,$y=%s,$w=%s,$h=%s,$style=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($style) ? $style : gettype($style)));
 }
 
 function AddFont($family, $style='', $file='', $dir='')
@@ -474,6 +529,7 @@ function AddFont($family, $style='', $file='', $dir='')
 
 function SetFont($family, $style='', $size=0)
 {
+	error_log(sprintf('>>> Entering SetFont($family=%s,$style=%s,$size=%s)', is_scalar($family) ? $family : gettype($family), is_scalar($style) ? $style : gettype($style), is_scalar($size) ? $size : gettype($size)));
 	// Select a font; size given in points
 	if($family=='')
 		$family = $this->FontFamily;
@@ -520,10 +576,12 @@ function SetFont($family, $style='', $size=0)
 	$this->CurrentFont = $this->fonts[$fontkey];
 	if($this->page>0)
 		$this->_out(sprintf('BT /F%d %.2F Tf ET',$this->CurrentFont['i'],$this->FontSizePt));
+		error_log(sprintf('<<< Exiting SetFont($family=%s,$style=%s,$size=%s)', is_scalar($family) ? $family : gettype($family), is_scalar($style) ? $style : gettype($style), is_scalar($size) ? $size : gettype($size)));
 }
 
 function SetFontSize($size)
 {
+	error_log(sprintf('>>> Entering SetFontSize($size=%s)', is_scalar($size) ? $size : gettype($size)));
 	// Set font size in points
 	if($this->FontSizePt==$size)
 		return;
@@ -531,24 +589,31 @@ function SetFontSize($size)
 	$this->FontSize = $size/$this->k;
 	if($this->page>0 && isset($this->CurrentFont))
 		$this->_out(sprintf('BT /F%d %.2F Tf ET',$this->CurrentFont['i'],$this->FontSizePt));
+		error_log(sprintf('<<< Exiting SetFontSize($size=%s)', is_scalar($size) ? $size : gettype($size)));
 }
 
 function AddLink()
 {
+	error_log(sprintf('>>> Entering AddLink()'));
 	// Create a new internal link
 	$n = count($this->links)+1;
 	$this->links[$n] = array(0, 0);
+	error_log(sprintf('<<< Exiting AddLink()'));
+	error_log(sprintf('>>> Entering Link($x=%s,$y=%s,$w=%s,$h=%s,$link=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($link) ? $link : gettype($link)));
+	error_log(sprintf('<<< Exiting Link($x=%s,$y=%s,$w=%s,$h=%s,$link=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($link) ? $link : gettype($link)));
 	return $n;
 }
 
 function SetLink($link, $y=0, $page=-1)
 {
+	error_log(sprintf('>>> Entering SetLink($link=%s,$y=%s,$page=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($y) ? $y : gettype($y), is_scalar($page) ? $page : gettype($page)));
 	// Set destination of internal link
 	if($y==-1)
 		$y = $this->y;
 	if($page==-1)
 		$page = $this->page;
 	$this->links[$link] = array($page, $y);
+	error_log(sprintf('<<< Exiting SetLink($link=%s,$y=%s,$page=%s)', is_scalar($link) ? $link : gettype($link), is_scalar($y) ? $y : gettype($y), is_scalar($page) ? $page : gettype($page)));
 }
 
 function Link($x, $y, $w, $h, $link)
@@ -559,6 +624,7 @@ function Link($x, $y, $w, $h, $link)
 
 function Text($x, $y, $txt)
 {
+	error_log(sprintf('>>> Entering Text($x=%s,$y=%s,$txt=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($txt) ? $txt : gettype($txt)));
 	// Output a string
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
@@ -569,16 +635,20 @@ function Text($x, $y, $txt)
 	if($this->ColorFlag)
 		$s = 'q '.$this->TextColor.' '.$s.' Q';
 	$this->_out($s);
+	error_log(sprintf('<<< Exiting Text($x=%s,$y=%s,$txt=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($txt) ? $txt : gettype($txt)));
 }
 
 function AcceptPageBreak()
 {
+	error_log(sprintf('>>> Entering AcceptPageBreak()'));
 	// Accept automatic page break or not
+	error_log(sprintf('<<< Exiting AcceptPageBreak()'));
 	return $this->AutoPageBreak;
 }
 
 function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link='')
 {
+	error_log(sprintf('>>> Entering Cell($w=%s,$h=%s,$txt=%s,$border=%s,$ln=%s,$align=%s,$fill=%s,$link=%s)', is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($border) ? $border : gettype($border), is_scalar($ln) ? $ln : gettype($ln), is_scalar($align) ? $align : gettype($align), is_scalar($fill) ? $fill : gettype($fill), is_scalar($link) ? $link : gettype($link)));
 	// Output a cell
 	$k = $this->k;
 	if($this->y+$h>$this->PageBreakTrigger && !$this->InHeader && !$this->InFooter && $this->AcceptPageBreak())
@@ -656,10 +726,12 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 	}
 	else
 		$this->x += $w;
+		error_log(sprintf('<<< Exiting Cell($w=%s,$h=%s,$txt=%s,$border=%s,$ln=%s,$align=%s,$fill=%s,$link=%s)', is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($border) ? $border : gettype($border), is_scalar($ln) ? $ln : gettype($ln), is_scalar($align) ? $align : gettype($align), is_scalar($fill) ? $fill : gettype($fill), is_scalar($link) ? $link : gettype($link)));
 }
 
 function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 {
+	error_log(sprintf('>>> Entering MultiCell($w=%s,$h=%s,$txt=%s,$border=%s,$align=%s,$fill=%s)', is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($border) ? $border : gettype($border), is_scalar($align) ? $align : gettype($align), is_scalar($fill) ? $fill : gettype($fill)));
 	// Output text with automatic or explicit line breaks
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
@@ -771,10 +843,12 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 		$b .= 'B';
 	$this->Cell($w,$h,substr($s,$j,$i-$j),$b,2,$align,$fill);
 	$this->x = $this->lMargin;
+	error_log(sprintf('<<< Exiting MultiCell($w=%s,$h=%s,$txt=%s,$border=%s,$align=%s,$fill=%s)', is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($border) ? $border : gettype($border), is_scalar($align) ? $align : gettype($align), is_scalar($fill) ? $fill : gettype($fill)));
 }
 
 function Write($h, $txt, $link='')
 {
+	error_log(sprintf('>>> Entering Write($h=%s,$txt=%s,$link=%s)', is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($link) ? $link : gettype($link)));
 	// Output text in flowing mode
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
@@ -854,20 +928,24 @@ function Write($h, $txt, $link='')
 	// Last chunk
 	if($i!=$j)
 		$this->Cell($l/1000*$this->FontSize,$h,substr($s,$j),0,0,'',false,$link);
+		error_log(sprintf('<<< Exiting Write($h=%s,$txt=%s,$link=%s)', is_scalar($h) ? $h : gettype($h), is_scalar($txt) ? $txt : gettype($txt), is_scalar($link) ? $link : gettype($link)));
 }
 
 function Ln($h=null)
 {
+	error_log(sprintf('>>> Entering Ln($h=%s)', is_scalar($h) ? $h : gettype($h)));
 	// Line feed; default value is the last cell height
 	$this->x = $this->lMargin;
 	if($h===null)
 		$this->y += $this->lasth;
 	else
 		$this->y += $h;
+		error_log(sprintf('<<< Exiting Ln($h=%s)', is_scalar($h) ? $h : gettype($h)));
 }
 
 function Image($file, $x=null, $y=null, $w=0, $h=0, $type='', $link='')
 {
+	error_log(sprintf('>>> Entering Image($file=%s,$x=%s,$y=%s,$w=%s,$h=%s,$type=%s,$link=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($type) ? $type : gettype($type), is_scalar($link) ? $link : gettype($link)));
 	// Put an image on the page
 	if($file=='')
 		$this->Error('Image file name is empty');
@@ -929,43 +1007,55 @@ function Image($file, $x=null, $y=null, $w=0, $h=0, $type='', $link='')
 	$this->_out(sprintf('q %.2F 0 0 %.2F %.2F %.2F cm /I%d Do Q',$w*$this->k,$h*$this->k,$x*$this->k,($this->h-($y+$h))*$this->k,$info['i']));
 	if($link)
 		$this->Link($x,$y,$w,$h,$link);
+		error_log(sprintf('<<< Exiting Image($file=%s,$x=%s,$y=%s,$w=%s,$h=%s,$type=%s,$link=%s)', is_scalar($file) ? $file : gettype($file), is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($w) ? $w : gettype($w), is_scalar($h) ? $h : gettype($h), is_scalar($type) ? $type : gettype($type), is_scalar($link) ? $link : gettype($link)));
 }
 
 function GetPageWidth()
 {
+	error_log(sprintf('>>> Entering GetPageWidth()'));
 	// Get current page width
+	error_log(sprintf('<<< Exiting GetPageWidth()'));
 	return $this->w;
 }
 
 function GetPageHeight()
 {
+	error_log(sprintf('>>> Entering GetPageHeight()'));
 	// Get current page height
+	error_log(sprintf('<<< Exiting GetPageHeight()'));
 	return $this->h;
 }
 
 function GetX()
 {
+	error_log(sprintf('>>> Entering GetX()'));
 	// Get x position
+	error_log(sprintf('<<< Exiting GetX()'));
 	return $this->x;
 }
 
 function SetX($x)
 {
+	error_log(sprintf('>>> Entering SetX($x=%s)', is_scalar($x) ? $x : gettype($x)));
 	// Set x position
 	if($x>=0)
 		$this->x = $x;
 	else
 		$this->x = $this->w+$x;
+		error_log(sprintf('<<< Exiting SetX($x=%s)', is_scalar($x) ? $x : gettype($x)));
 }
 
 function GetY()
 {
+	error_log(sprintf('>>> Entering GetY()'));
 	// Get y position
+	error_log(sprintf('<<< Exiting GetY()'));
 	return $this->y;
 }
 
 function SetY($y, $resetX=true)
 {
+	error_log(sprintf('>>> Entering SetY($y=%s,$resetX=%s)', is_scalar($y) ? $y : gettype($y), is_scalar($resetX) ? $resetX : gettype($resetX)));
 	// Set y position and optionally reset x
 	if($y>=0)
 		$this->y = $y;
@@ -973,17 +1063,21 @@ function SetY($y, $resetX=true)
 		$this->y = $this->h+$y;
 	if($resetX)
 		$this->x = $this->lMargin;
+		error_log(sprintf('<<< Exiting SetY($y=%s,$resetX=%s)', is_scalar($y) ? $y : gettype($y), is_scalar($resetX) ? $resetX : gettype($resetX)));
 }
 
 function SetXY($x, $y)
 {
+	error_log(sprintf('>>> Entering SetXY($x=%s,$y=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y)));
 	// Set x and y positions
 	$this->SetX($x);
 	$this->SetY($y,false);
+	error_log(sprintf('<<< Exiting SetXY($x=%s,$y=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y)));
 }
 
 function Output($dest='', $name='', $isUTF8=false)
 {
+	error_log(sprintf('>>> Entering Output($dest=%s,$name=%s,$isUTF8=%s)', is_scalar($dest) ? $dest : gettype($dest), is_scalar($name) ? $name : gettype($name), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Output PDF to some destination
 	$this->Close();
 	if(strlen($name)==1 && strlen($dest)!=1)
@@ -1032,6 +1126,7 @@ function Output($dest='', $name='', $isUTF8=false)
 		default:
 			$this->Error('Incorrect output destination: '.$dest);
 	}
+	error_log(sprintf('<<< Exiting Output($dest=%s,$name=%s,$isUTF8=%s)', is_scalar($dest) ? $dest : gettype($dest), is_scalar($name) ? $name : gettype($name), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	return '';
 }
 
@@ -1041,6 +1136,7 @@ function Output($dest='', $name='', $isUTF8=false)
 
 protected function _checkoutput()
 {
+	error_log(sprintf('>>> Entering _checkoutput()'));
 	if(PHP_SAPI!='cli')
 	{
 		if(headers_sent($file,$line))
@@ -1057,10 +1153,12 @@ protected function _checkoutput()
 		else
 			$this->Error("Some data has already been output, can't send PDF file");
 	}
+	error_log(sprintf('<<< Exiting _checkoutput()'));
 }
 
 protected function _getpagesize($size)
 {
+	error_log(sprintf('>>> Entering _getpagesize($size=%s)', is_scalar($size) ? $size : gettype($size)));
 	if(is_string($size))
 	{
 		$size = strtolower($size);
@@ -1080,6 +1178,7 @@ protected function _getpagesize($size)
 
 protected function _beginpage($orientation, $size, $rotation)
 {
+	error_log(sprintf('>>> Entering _beginpage($orientation=%s,$size=%s,$rotation=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($size) ? $size : gettype($size), is_scalar($rotation) ? $rotation : gettype($rotation)));
 	$this->page++;
 	$this->pages[$this->page] = '';
 	$this->PageLinks[$this->page] = array();
@@ -1124,15 +1223,19 @@ protected function _beginpage($orientation, $size, $rotation)
 		$this->PageInfo[$this->page]['rotation'] = $rotation;
 	}
 	$this->CurRotation = $rotation;
+	error_log(sprintf('<<< Exiting _beginpage($orientation=%s,$size=%s,$rotation=%s)', is_scalar($orientation) ? $orientation : gettype($orientation), is_scalar($size) ? $size : gettype($size), is_scalar($rotation) ? $rotation : gettype($rotation)));
 }
 
 protected function _endpage()
 {
+	error_log(sprintf('>>> Entering _endpage()'));
 	$this->state = 1;
+	error_log(sprintf('<<< Exiting _endpage()'));
 }
 
 protected function _loadfont($path)
 {
+	error_log(sprintf('>>> Entering _loadfont($path=%s)', is_scalar($path) ? $path : gettype($path)));
 	// Load a font definition file
 	include($path);
 	if(!isset($name))
@@ -1141,11 +1244,13 @@ protected function _loadfont($path)
 		$enc = strtolower($enc);
 	if(!isset($subsetted))
 		$subsetted = false;
+	error_log(sprintf('<<< Exiting _loadfont($path=%s)', is_scalar($path) ? $path : gettype($path)));
 	return get_defined_vars();
 }
 
 protected function _isascii($s)
 {
+	error_log(sprintf('>>> Entering _isascii($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Test if string is ASCII
 	$nb = strlen($s);
 	for($i=0;$i<$nb;$i++)
@@ -1158,16 +1263,19 @@ protected function _isascii($s)
 
 protected function _httpencode($param, $value, $isUTF8)
 {
+	error_log(sprintf('>>> Entering _httpencode($param=%s,$value=%s,$isUTF8=%s)', is_scalar($param) ? $param : gettype($param), is_scalar($value) ? $value : gettype($value), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	// Encode HTTP header field parameter
 	if($this->_isascii($value))
 		return $param.'="'.$value.'"';
 	if(!$isUTF8)
 		$value = $this->_UTF8encode($value);
+	error_log(sprintf('<<< Exiting _httpencode($param=%s,$value=%s,$isUTF8=%s)', is_scalar($param) ? $param : gettype($param), is_scalar($value) ? $value : gettype($value), is_scalar($isUTF8) ? $isUTF8 : gettype($isUTF8)));
 	return $param."*=UTF-8''".rawurlencode($value);
 }
 
 protected function _UTF8encode($s)
 {
+	error_log(sprintf('>>> Entering _UTF8encode($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Convert ISO-8859-1 to UTF-8
 	if($this->iconv)
 		return iconv('ISO-8859-1','UTF-8',$s);
@@ -1185,11 +1293,13 @@ protected function _UTF8encode($s)
 		else
 			$res .= $c;
 	}
+	error_log(sprintf('<<< Exiting _UTF8encode($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	return $res;
 }
 
 protected function _UTF8toUTF16($s)
 {
+	error_log(sprintf('>>> Entering _UTF8toUTF16($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Convert UTF-8 to UTF-16BE with BOM
 	$res = "\xFE\xFF";
 	if($this->iconv)
@@ -1220,11 +1330,13 @@ protected function _UTF8toUTF16($s)
 			$res .= "\0".chr($c1);
 		}
 	}
+	error_log(sprintf('<<< Exiting _UTF8toUTF16($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	return $res;
 }
 
 protected function _escape($s)
 {
+	error_log(sprintf('>>> Entering _escape($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Escape special characters
 	if(strpos($s,'(')!==false || strpos($s,')')!==false || strpos($s,'\\')!==false || strpos($s,"\r")!==false)
 		return str_replace(array('\\','(',')',"\r"), array('\\\\','\\(','\\)','\\r'), $s);
@@ -1234,23 +1346,28 @@ protected function _escape($s)
 
 protected function _textstring($s)
 {
+	error_log(sprintf('>>> Entering _textstring($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Format a text string
 	if(!$this->_isascii($s))
 		$s = $this->_UTF8toUTF16($s);
+	error_log(sprintf('<<< Exiting _textstring($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	return '('.$this->_escape($s).')';
 }
 
 protected function _dounderline($x, $y, $txt)
 {
+	error_log(sprintf('>>> Entering _dounderline($x=%s,$y=%s,$txt=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($txt) ? $txt : gettype($txt)));
 	// Underline text
 	$up = $this->CurrentFont['up'];
 	$ut = $this->CurrentFont['ut'];
 	$w = $this->GetStringWidth($txt)+$this->ws*substr_count($txt,' ');
+	error_log(sprintf('<<< Exiting _dounderline($x=%s,$y=%s,$txt=%s)', is_scalar($x) ? $x : gettype($x), is_scalar($y) ? $y : gettype($y), is_scalar($txt) ? $txt : gettype($txt)));
 	return sprintf('%.2F %.2F %.2F %.2F re f',$x*$this->k,($this->h-($y-$up/1000*$this->FontSize))*$this->k,$w*$this->k,-$ut/1000*$this->FontSizePt);
 }
 
 protected function _parsejpg($file)
 {
+	error_log(sprintf('>>> Entering _parsejpg($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Extract info from a JPEG file
 	$a = getimagesize($file);
 	if(!$a)
@@ -1265,22 +1382,26 @@ protected function _parsejpg($file)
 		$colspace = 'DeviceGray';
 	$bpc = isset($a['bits']) ? $a['bits'] : 8;
 	$data = file_get_contents($file);
+	error_log(sprintf('<<< Exiting _parsejpg($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	return array('w'=>$a[0], 'h'=>$a[1], 'cs'=>$colspace, 'bpc'=>$bpc, 'f'=>'DCTDecode', 'data'=>$data);
 }
 
 protected function _parsepng($file)
 {
+	error_log(sprintf('>>> Entering _parsepng($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Extract info from a PNG file
 	$f = fopen($file,'rb');
 	if(!$f)
 		$this->Error('Can\'t open image file: '.$file);
 	$info = $this->_parsepngstream($f,$file);
 	fclose($f);
+	error_log(sprintf('<<< Exiting _parsepng($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	return $info;
 }
 
 protected function _parsepngstream($f, $file)
 {
+	error_log(sprintf('>>> Entering _parsepngstream($f=%s,$file=%s)', is_scalar($f) ? $f : gettype($f), is_scalar($file) ? $file : gettype($file)));
 	// Check signature
 	if($this->_readstream($f,8)!=chr(137).'PNG'.chr(13).chr(10).chr(26).chr(10))
 		$this->Error('Not a PNG file: '.$file);
@@ -1402,11 +1523,13 @@ protected function _parsepngstream($f, $file)
 			$this->PDFVersion = '1.4';
 	}
 	$info['data'] = $data;
+	error_log(sprintf('<<< Exiting _parsepngstream($f=%s,$file=%s)', is_scalar($f) ? $f : gettype($f), is_scalar($file) ? $file : gettype($file)));
 	return $info;
 }
 
 protected function _readstream($f, $n)
 {
+	error_log(sprintf('>>> Entering _readstream($f=%s,$n=%s)', is_scalar($f) ? $f : gettype($f), is_scalar($n) ? $n : gettype($n)));
 	// Read n bytes from stream
 	$res = '';
 	while($n>0 && !feof($f))
@@ -1419,18 +1542,22 @@ protected function _readstream($f, $n)
 	}
 	if($n>0)
 		$this->Error('Unexpected end of stream');
+	error_log(sprintf('<<< Exiting _readstream($f=%s,$n=%s)', is_scalar($f) ? $f : gettype($f), is_scalar($n) ? $n : gettype($n)));
 	return $res;
 }
 
 protected function _readint($f)
 {
+	error_log(sprintf('>>> Entering _readint($f=%s)', is_scalar($f) ? $f : gettype($f)));
 	// Read a 4-byte integer from stream
 	$a = unpack('Ni',$this->_readstream($f,4));
+	error_log(sprintf('<<< Exiting _readint($f=%s)', is_scalar($f) ? $f : gettype($f)));
 	return $a['i'];
 }
 
 protected function _parsegif($file)
 {
+	error_log(sprintf('>>> Entering _parsegif($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Extract info from a GIF file (via PNG conversion)
 	if(!function_exists('imagepng'))
 		$this->Error('GD extension is required for GIF support');
@@ -1451,11 +1578,13 @@ protected function _parsegif($file)
 	rewind($f);
 	$info = $this->_parsepngstream($f,$file);
 	fclose($f);
+	error_log(sprintf('<<< Exiting _parsegif($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	return $info;
 }
 
 protected function _out($s)
 {
+	error_log(sprintf('>>> Entering _out($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Add a line to the current page
 	if($this->state==2)
 		$this->pages[$this->page] .= $s."\n";
@@ -1465,37 +1594,46 @@ protected function _out($s)
 		$this->Error('Invalid call');
 	elseif($this->state==3)
 		$this->Error('The document is closed');
+		error_log(sprintf('<<< Exiting _out($s=%s)', is_scalar($s) ? $s : gettype($s)));
 }
 
 protected function _put($s)
 {
+	error_log(sprintf('>>> Entering _put($s=%s)', is_scalar($s) ? $s : gettype($s)));
 	// Add a line to the document
 	$this->buffer .= $s."\n";
+	error_log(sprintf('<<< Exiting _put($s=%s)', is_scalar($s) ? $s : gettype($s)));
 }
 
 protected function _getoffset()
 {
+	error_log(sprintf('>>> Entering _getoffset()'));
 	return strlen($this->buffer);
 }
 
 protected function _newobj($n=null)
 {
+	error_log(sprintf('>>> Entering _newobj($n=%s)', is_scalar($n) ? $n : gettype($n)));
 	// Begin a new object
 	if($n===null)
 		$n = ++$this->n;
 	$this->offsets[$n] = $this->_getoffset();
 	$this->_put($n.' 0 obj');
+	error_log(sprintf('<<< Exiting _newobj($n=%s)', is_scalar($n) ? $n : gettype($n)));
 }
 
 protected function _putstream($data)
 {
+	error_log(sprintf('>>> Entering _putstream($data=%s)', is_scalar($data) ? $data : gettype($data)));
 	$this->_put('stream');
 	$this->_put($data);
 	$this->_put('endstream');
+	error_log(sprintf('<<< Exiting _putstream($data=%s)', is_scalar($data) ? $data : gettype($data)));
 }
 
 protected function _putstreamobject($data)
 {
+	error_log(sprintf('>>> Entering _putstreamobject($data=%s)', is_scalar($data) ? $data : gettype($data)));
 	if($this->compress)
 	{
 		$entries = '/Filter /FlateDecode ';
@@ -1508,10 +1646,12 @@ protected function _putstreamobject($data)
 	$this->_put('<<'.$entries.'>>');
 	$this->_putstream($data);
 	$this->_put('endobj');
+	error_log(sprintf('<<< Exiting _putstreamobject($data=%s)', is_scalar($data) ? $data : gettype($data)));
 }
 
 protected function _putlinks($n)
 {
+	error_log(sprintf('>>> Entering _putlinks($n=%s)', is_scalar($n) ? $n : gettype($n)));
 	foreach($this->PageLinks[$n] as $pl)
 	{
 		$this->_newobj();
@@ -1531,10 +1671,12 @@ protected function _putlinks($n)
 		$this->_put($s);
 		$this->_put('endobj');
 	}
+	error_log(sprintf('<<< Exiting _putlinks($n=%s)', is_scalar($n) ? $n : gettype($n)));
 }
 
 protected function _putpage($n)
 {
+	error_log(sprintf('>>> Entering _putpage($n=%s)', is_scalar($n) ? $n : gettype($n)));
 	$this->_newobj();
 	$this->_put('<</Type /Page');
 	$this->_put('/Parent 1 0 R');
@@ -1561,10 +1703,12 @@ protected function _putpage($n)
 	$this->_putstreamobject($this->pages[$n]);
 	// Link annotations
 	$this->_putlinks($n);
+	error_log(sprintf('<<< Exiting _putpage($n=%s)', is_scalar($n) ? $n : gettype($n)));
 }
 
 protected function _putpages()
 {
+	error_log(sprintf('>>> Entering _putpages()'));
 	$nb = $this->page;
 	$n = $this->n;
 	for($i=1;$i<=$nb;$i++)
@@ -1599,10 +1743,12 @@ protected function _putpages()
 	$this->_put(sprintf('/MediaBox [0 0 %.2F %.2F]',$w*$this->k,$h*$this->k));
 	$this->_put('>>');
 	$this->_put('endobj');
+	error_log(sprintf('<<< Exiting _putpages()'));
 }
 
 protected function _putfonts()
 {
+	error_log(sprintf('>>> Entering _putfonts()'));
 	foreach($this->FontFiles as $file=>$info)
 	{
 		// Font file embedding
@@ -1716,10 +1862,12 @@ protected function _putfonts()
 			$this->$mtd($font);
 		}
 	}
+	error_log(sprintf('<<< Exiting _putfonts()'));
 }
 
 protected function _tounicodecmap($uv)
 {
+	error_log(sprintf('>>> Entering _tounicodecmap($uv=%s)', is_scalar($uv) ? $uv : gettype($uv)));
 	$ranges = '';
 	$nbr = 0;
 	$chars = '';
@@ -1766,21 +1914,25 @@ protected function _tounicodecmap($uv)
 	$s .= "CMapName currentdict /CMap defineresource pop\n";
 	$s .= "end\n";
 	$s .= "end";
+	error_log(sprintf('<<< Exiting _tounicodecmap($uv=%s)', is_scalar($uv) ? $uv : gettype($uv)));
 	return $s;
 }
 
 protected function _putimages()
 {
+	error_log(sprintf('>>> Entering _putimages()'));
 	foreach(array_keys($this->images) as $file)
 	{
 		$this->_putimage($this->images[$file]);
 		unset($this->images[$file]['data']);
 		unset($this->images[$file]['smask']);
 	}
+	error_log(sprintf('<<< Exiting _putimages()'));
 }
 
 protected function _putimage(&$info)
 {
+	error_log(sprintf('>>> Entering _putimage()'));
 	$this->_newobj();
 	$info['n'] = $this->n;
 	$this->_put('<</Type /XObject');
@@ -1822,16 +1974,20 @@ protected function _putimage(&$info)
 	// Palette
 	if($info['cs']=='Indexed')
 		$this->_putstreamobject($info['pal']);
+		error_log(sprintf('<<< Exiting _putimage()'));
 }
 
 protected function _putxobjectdict()
 {
+	error_log(sprintf('>>> Entering _putxobjectdict()'));
 	foreach($this->images as $image)
 		$this->_put('/I'.$image['i'].' '.$image['n'].' 0 R');
+		error_log(sprintf('<<< Exiting _putxobjectdict()'));
 }
 
 protected function _putresourcedict()
 {
+	error_log(sprintf('>>> Entering _putresourcedict()'));
 	$this->_put('/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]');
 	$this->_put('/Font <<');
 	foreach($this->fonts as $font)
@@ -1840,10 +1996,12 @@ protected function _putresourcedict()
 	$this->_put('/XObject <<');
 	$this->_putxobjectdict();
 	$this->_put('>>');
+	error_log(sprintf('<<< Exiting _putresourcedict()'));
 }
 
 protected function _putresources()
 {
+	error_log(sprintf('>>> Entering _putresources()'));
 	$this->_putfonts();
 	$this->_putimages();
 	// Resource dictionary
@@ -1852,18 +2010,22 @@ protected function _putresources()
 	$this->_putresourcedict();
 	$this->_put('>>');
 	$this->_put('endobj');
+	error_log(sprintf('<<< Exiting _putresources()'));
 }
 
 protected function _putinfo()
 {
+	error_log(sprintf('>>> Entering _putinfo()'));
 	$date = @date('YmdHisO',$this->CreationDate);
 	$this->metadata['CreationDate'] = 'D:'.substr($date,0,-2)."'".substr($date,-2)."'";
 	foreach($this->metadata as $key=>$value)
 		$this->_put('/'.$key.' '.$this->_textstring($value));
+		error_log(sprintf('<<< Exiting _putinfo()'));
 }
 
 protected function _putcatalog()
 {
+	error_log(sprintf('>>> Entering _putcatalog()'));
 	$n = $this->PageInfo[1]['n'];
 	$this->_put('/Type /Catalog');
 	$this->_put('/Pages 1 0 R');
@@ -1881,22 +2043,28 @@ protected function _putcatalog()
 		$this->_put('/PageLayout /OneColumn');
 	elseif($this->LayoutMode=='two')
 		$this->_put('/PageLayout /TwoColumnLeft');
+		error_log(sprintf('<<< Exiting _putcatalog()'));
 }
 
 protected function _putheader()
 {
+	error_log(sprintf('>>> Entering _putheader()'));
 	$this->_put('%PDF-'.$this->PDFVersion);
+	error_log(sprintf('<<< Exiting _putheader()'));
 }
 
 protected function _puttrailer()
 {
+	error_log(sprintf('>>> Entering _puttrailer()'));
 	$this->_put('/Size '.($this->n+1));
 	$this->_put('/Root '.$this->n.' 0 R');
 	$this->_put('/Info '.($this->n-1).' 0 R');
+	error_log(sprintf('<<< Exiting _puttrailer()'));
 }
 
 protected function _enddoc()
 {
+	error_log(sprintf('>>> Entering _enddoc()'));
 	$this->CreationDate = time();
 	$this->_putheader();
 	$this->_putpages();
@@ -1929,6 +2097,7 @@ protected function _enddoc()
 	$this->_put($offset);
 	$this->_put('%%EOF');
 	$this->state = 3;
+	error_log(sprintf('<<< Exiting _enddoc()'));
 }
 }
 ?>

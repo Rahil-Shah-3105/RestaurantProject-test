@@ -152,11 +152,14 @@ $stmt->bind_param("ssd", $table_id, $capacity, $is_available);
     <script>
         // Function to show the message card as a pop-up and start the countdown
         function showPopup() {
+			error_log(sprintf('>>> Entering showPopup()'));
             var messageCard = document.querySelector(".card");
             messageCard.style.display = "block";
+			error_log(sprintf('showPopup(): messageCard → %s', is_scalar($messageCard) ? $messageCard : gettype($messageCard)));
 
             var i = 3;
             var countdownElement = document.getElementById("countdown");
+			error_log(sprintf('showPopup(): countdownElement → %s', is_scalar($countdownElement) ? $countdownElement : gettype($countdownElement)));
             var countdownInterval = setInterval(function() {
                 i--;
                 countdownElement.textContent = i;
@@ -165,6 +168,7 @@ $stmt->bind_param("ssd", $table_id, $capacity, $is_available);
                     window.location.href = "createTable.php";
                 }
             }, 1000); // 1000 milliseconds = 1 second
+			error_log(sprintf('<<< Exiting showPopup()'));
         }
 
         // Show the message card and start the countdown when the page is loaded
@@ -172,8 +176,11 @@ $stmt->bind_param("ssd", $table_id, $capacity, $is_available);
 
         // Function to hide the message card after a delay
         function hidePopup() {
+			error_log(sprintf('>>> Entering hidePopup()'));
+			error_log(sprintf('hidePopup(): messageCard → %s', is_scalar($messageCard) ? $messageCard : gettype($messageCard)));
             var messageCard = document.querySelector(".card");
             messageCard.style.display = "none";
+			error_log(sprintf('<<< Exiting hidePopup()'));
             // Redirect to another page after hiding the pop-up (adjust the delay as needed)
             setTimeout(function () {
                 window.location.href = "createTable.php"; // Replace with your desired URL

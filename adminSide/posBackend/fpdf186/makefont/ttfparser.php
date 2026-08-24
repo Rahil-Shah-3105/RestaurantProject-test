@@ -34,19 +34,24 @@ class TTFParser
 
 	function __construct($file)
 	{
+		error_log(sprintf('>>> Entering __construct($file=%s)', is_scalar($file) ? $file : gettype($file)));
 		$this->f = fopen($file, 'rb');
 		if(!$this->f)
 			$this->Error('Can\'t open file: '.$file);
+			error_log(sprintf('<<< Exiting __construct($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	}
 
 	function __destruct()
 	{
+		error_log(sprintf('>>> Entering __destruct()'));
 		if(is_resource($this->f))
 			fclose($this->f);
+			error_log(sprintf('<<< Exiting __destruct()'));
 	}
 
 	function Parse()
 	{
+		error_log(sprintf('>>> Entering Parse()'));
 		$this->ParseOffsetTable();
 		$this->ParseHead();
 		$this->ParseHhea();
@@ -58,10 +63,12 @@ class TTFParser
 		$this->ParseName();
 		$this->ParseOS2();
 		$this->ParsePost();
+		error_log(sprintf('<<< Exiting Parse()'));
 	}
 
 	function ParseOffsetTable()
 	{
+		error_log(sprintf('>>> Entering ParseOffsetTable()'));
 		$version = $this->Read(4);
 		if($version=='OTTO')
 			$this->Error('OpenType fonts based on PostScript outlines are not supported');
@@ -78,10 +85,12 @@ class TTFParser
 			$length = $this->ReadULong();
 			$this->tables[$tag] = array('offset'=>$offset, 'length'=>$length, 'checkSum'=>$checkSum);
 		}
+		error_log(sprintf('<<< Exiting ParseOffsetTable()'));
 	}	
 
 	function ParseHead()
 	{
+		error_log(sprintf('>>> Entering ParseHead()'));
 		$this->Seek('head');
 		$this->Skip(3*4); // version, fontRevision, checkSumAdjustment
 		$magicNumber = $this->ReadULong();
@@ -96,24 +105,30 @@ class TTFParser
 		$this->yMax = $this->ReadShort();
 		$this->Skip(3*2); // macStyle, lowestRecPPEM, fontDirectionHint
 		$this->indexToLocFormat = $this->ReadShort();
+		error_log(sprintf('<<< Exiting ParseHead()'));
 	}
 
 	function ParseHhea()
 	{
+		error_log(sprintf('>>> Entering ParseHhea()'));
 		$this->Seek('hhea');
 		$this->Skip(4+15*2);
 		$this->numberOfHMetrics = $this->ReadUShort();
+		error_log(sprintf('<<< Exiting ParseHhea()'));
 	}
 
 	function ParseMaxp()
 	{
+		error_log(sprintf('>>> Entering ParseMaxp()'));
 		$this->Seek('maxp');
 		$this->Skip(4);
 		$this->numGlyphs = $this->ReadUShort();
+		error_log(sprintf('<<< Exiting ParseMaxp()'));
 	}
 
 	function ParseHmtx()
 	{
+		error_log(sprintf('>>> Entering ParseHmtx()'));
 		$this->Seek('hmtx');
 		$this->glyphs = array();
 		for($i=0;$i<$this->numberOfHMetrics;$i++)
@@ -127,10 +142,12 @@ class TTFParser
 			$lsb = $this->ReadShort();
 			$this->glyphs[$i] = array('w'=>$advanceWidth, 'lsb'=>$lsb);
 		}
+		error_log(sprintf('<<< Exiting ParseHmtx()'));
 	}
 
 	function ParseLoca()
 	{
+		error_log(sprintf('>>> Entering ParseLoca()'));
 		$this->Seek('loca');
 		$offsets = array();
 		if($this->indexToLocFormat==0)
@@ -150,10 +167,12 @@ class TTFParser
 			$this->glyphs[$i]['offset'] = $offsets[$i];
 			$this->glyphs[$i]['length'] = $offsets[$i+1] - $offsets[$i];
 		}
+		error_log(sprintf('<<< Exiting ParseLoca()'));
 	}
 
 	function ParseGlyf()
 	{
+		error_log(sprintf('>>> Entering ParseGlyf()'));
 		$tableOffset = $this->tables['glyf']['offset'];
 		foreach($this->glyphs as &$glyph)
 		{
@@ -189,10 +208,12 @@ class TTFParser
 				}
 			}
 		}
+		error_log(sprintf('<<< Exiting ParseGlyf()'));
 	}
 
 	function ParseCmap()
 	{
+		error_log(sprintf('>>> Entering ParseCmap()'));
 		$this->Seek('cmap');
 		$this->Skip(2); // version
 		$numTables = $this->ReadUShort();
@@ -257,10 +278,12 @@ class TTFParser
 					$this->chars[$c] = $gid;
 			}
 		}
+		error_log(sprintf('<<< Exiting ParseCmap()'));
 	}
 
 	function ParseName()
 	{
+		error_log(sprintf('>>> Entering ParseName()'));
 		$this->Seek('name');
 		$tableOffset = $this->tables['name']['offset'];
 		$this->postScriptName = '';
@@ -286,10 +309,12 @@ class TTFParser
 		}
 		if($this->postScriptName=='')
 			$this->Error('PostScript name not found');
+			error_log(sprintf('<<< Exiting ParseName()'));
 	}
 
 	function ParseOS2()
 	{
+		error_log(sprintf('>>> Entering ParseOS2()'));
 		$this->Seek('OS/2');
 		$version = $this->ReadUShort();
 		$this->Skip(3*2); // xAvgCharWidth, usWeightClass, usWidthClass
@@ -308,10 +333,12 @@ class TTFParser
 		}
 		else
 			$this->capHeight = 0;
+			error_log(sprintf('<<< Exiting ParseOS2()'));
 	}
 
 	function ParsePost()
 	{
+		error_log(sprintf('>>> Entering ParsePost()'));
 		$this->Seek('post');
 		$version = $this->ReadULong();
 		$this->italicAngle = $this->ReadShort();
@@ -350,10 +377,12 @@ class TTFParser
 		}
 		else
 			$this->glyphNames = false;
+			error_log(sprintf('<<< Exiting ParsePost()'));
 	}
 
 	function Subset($chars)
 	{
+		error_log(sprintf('>>> Entering Subset($chars=%s)', is_scalar($chars) ? $chars : gettype($chars)));
 		$this->subsettedGlyphs = array();
 		$this->AddGlyph(0);
 		$this->subsettedChars = array();
@@ -365,10 +394,12 @@ class TTFParser
 				$this->AddGlyph($this->chars[$char]);
 			}
 		}
+		error_log(sprintf('<<< Exiting Subset($chars=%s)', is_scalar($chars) ? $chars : gettype($chars)));
 	}
 
 	function AddGlyph($id)
 	{
+		error_log(sprintf('>>> Entering AddGlyph($id=%s)', is_scalar($id) ? $id : gettype($id)));
 		if(!isset($this->glyphs[$id]['ssid']))
 		{
 			$this->glyphs[$id]['ssid'] = count($this->subsettedGlyphs);
@@ -379,10 +410,12 @@ class TTFParser
 					$this->AddGlyph($cid);
 			}
 		}
+		error_log(sprintf('<<< Exiting AddGlyph($id=%s)', is_scalar($id) ? $id : gettype($id)));
 	}
 
 	function Build()
 	{
+		error_log(sprintf('>>> Entering Build()'));
 		$this->BuildCmap();
 		$this->BuildHhea();
 		$this->BuildHmtx();
@@ -390,11 +423,13 @@ class TTFParser
 		$this->BuildGlyf();
 		$this->BuildMaxp();
 		$this->BuildPost();
+		error_log(sprintf('<<< Exiting Build()'));
 		return $this->BuildFont();
 	}
 
 	function BuildCmap()
 	{
+		error_log(sprintf('>>> Entering BuildCmap()'));
 		if(!isset($this->subsettedChars))
 			return;
 
@@ -476,18 +511,22 @@ class TTFParser
 		$data .= pack('nnn', 4, 6+strlen($cmap), 0); // format, length, language
 		$data .= $cmap;
 		$this->SetTable('cmap', $data);
+		error_log(sprintf('<<< Exiting BuildCmap()'));
 	}
 
 	function BuildHhea()
 	{
+		error_log(sprintf('>>> Entering BuildHhea()'));
 		$this->LoadTable('hhea');
 		$numberOfHMetrics = count($this->subsettedGlyphs);
 		$data = substr_replace($this->tables['hhea']['data'], pack('n',$numberOfHMetrics), 4+15*2, 2);
 		$this->SetTable('hhea', $data);
+		error_log(sprintf('<<< Exiting BuildHhea()'));
 	}
 
 	function BuildHmtx()
 	{
+		error_log(sprintf('>>> Entering BuildHmtx()'));
 		$data = '';
 		foreach($this->subsettedGlyphs as $id)
 		{
@@ -495,10 +534,12 @@ class TTFParser
 			$data .= pack('nn', $glyph['w'], $glyph['lsb']);
 		}
 		$this->SetTable('hmtx', $data);
+		error_log(sprintf('<<< Exiting BuildHmtx()'));
 	}
 
 	function BuildLoca()
 	{
+		error_log(sprintf('>>> Entering BuildLoca()'));
 		$data = '';
 		$offset = 0;
 		foreach($this->subsettedGlyphs as $id)
@@ -514,10 +555,12 @@ class TTFParser
 		else
 			$data .= pack('N', $offset);
 		$this->SetTable('loca', $data);
+		error_log(sprintf('<<< Exiting BuildLoca()'));
 	}
 
 	function BuildGlyf()
 	{
+		error_log(sprintf('>>> Entering BuildGlyf()'));
 		$tableOffset = $this->tables['glyf']['offset'];
 		$data = '';
 		foreach($this->subsettedGlyphs as $id)
@@ -537,18 +580,22 @@ class TTFParser
 			$data .= $glyph_data;
 		}
 		$this->SetTable('glyf', $data);
+		error_log(sprintf('<<< Exiting BuildGlyf()'));
 	}
 
 	function BuildMaxp()
 	{
+		error_log(sprintf('>>> Entering BuildMaxp()'));
 		$this->LoadTable('maxp');
 		$numGlyphs = count($this->subsettedGlyphs);
 		$data = substr_replace($this->tables['maxp']['data'], pack('n',$numGlyphs), 4, 2);
 		$this->SetTable('maxp', $data);
+		error_log(sprintf('<<< Exiting BuildMaxp()'));
 	}
 
 	function BuildPost()
 	{
+		error_log(sprintf('>>> Entering BuildPost()'));
 		$this->Seek('post');
 		if($this->glyphNames)
 		{
@@ -580,10 +627,12 @@ class TTFParser
 			$data .= $this->Read(4+2*2+5*4);
 		}
 		$this->SetTable('post', $data);
+		error_log(sprintf('<<< Exiting BuildPost()'));
 	}
 
 	function BuildFont()
 	{
+		error_log(sprintf('>>> Entering BuildFont()'));
 		$tags = array();
 		foreach(array('cmap', 'cvt ', 'fpgm', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep') as $tag)
 		{
@@ -631,21 +680,25 @@ class TTFParser
 		foreach($tags as $tag)
 			$font .= $this->tables[$tag]['data'];
 
+		error_log(sprintf('<<< Exiting BuildFont()'));
 		return $font;
 	}
 
 	function LoadTable($tag)
 	{
+		error_log(sprintf('>>> Entering LoadTable($tag=%s)', is_scalar($tag) ? $tag : gettype($tag)));
 		$this->Seek($tag);
 		$length = $this->tables[$tag]['length'];
 		$n = $length % 4;
 		if($n>0)
 			$length += 4 - $n;
 		$this->tables[$tag]['data'] = $this->Read($length);
+		error_log(sprintf('<<< Exiting LoadTable($tag=%s)', is_scalar($tag) ? $tag : gettype($tag)));
 	}
 
 	function SetTable($tag, $data)
 	{
+		error_log(sprintf('>>> Entering SetTable($tag=%s,$data=%s)', is_scalar($tag) ? $tag : gettype($tag), is_scalar($data) ? $data : gettype($data)));
 		$length = strlen($data);
 		$n = $length % 4;
 		if($n>0)
@@ -653,48 +706,61 @@ class TTFParser
 		$this->tables[$tag]['data'] = $data;
 		$this->tables[$tag]['length'] = $length;
 		$this->tables[$tag]['checkSum'] = $this->CheckSum($data);
+		error_log(sprintf('<<< Exiting SetTable($tag=%s,$data=%s)', is_scalar($tag) ? $tag : gettype($tag), is_scalar($data) ? $data : gettype($data)));
 	}
 
 	function Seek($tag)
 	{
+		error_log(sprintf('>>> Entering Seek($tag=%s)', is_scalar($tag) ? $tag : gettype($tag)));
 		if(!isset($this->tables[$tag]))
 			$this->Error('Table not found: '.$tag);
 		fseek($this->f, $this->tables[$tag]['offset'], SEEK_SET);
+		error_log(sprintf('<<< Exiting Seek($tag=%s)', is_scalar($tag) ? $tag : gettype($tag)));
 	}
 
 	function Skip($n)
 	{
+		error_log(sprintf('>>> Entering Skip($n=%s)', is_scalar($n) ? $n : gettype($n)));
 		fseek($this->f, $n, SEEK_CUR);
+		error_log(sprintf('<<< Exiting Skip($n=%s)', is_scalar($n) ? $n : gettype($n)));
 	}
 
 	function Read($n)
 	{
+		error_log(sprintf('>>> Entering Read($n=%s)', is_scalar($n) ? $n : gettype($n)));
 		return $n>0 ? fread($this->f, $n) : '';
 	}
 
 	function ReadUShort()
 	{
+		error_log(sprintf('>>> Entering ReadUShort()'));
 		$a = unpack('nn', fread($this->f,2));
+		error_log(sprintf('<<< Exiting ReadUShort()'));
 		return $a['n'];
 	}
 
 	function ReadShort()
 	{
+		error_log(sprintf('>>> Entering ReadShort()'));
 		$a = unpack('nn', fread($this->f,2));
 		$v = $a['n'];
 		if($v>=0x8000)
 			$v -= 65536;
+		error_log(sprintf('<<< Exiting ReadShort()'));
 		return $v;
 	}
 
 	function ReadULong()
 	{
+		error_log(sprintf('>>> Entering ReadULong()'));
 		$a = unpack('NN', fread($this->f,4));
+		error_log(sprintf('<<< Exiting ReadULong()'));
 		return $a['N'];
 	}
 
 	function CheckSum($s)
 	{
+		error_log(sprintf('>>> Entering CheckSum($s=%s)', is_scalar($s) ? $s : gettype($s)));
 		$n = strlen($s);
 		$high = 0;
 		$low = 0;
@@ -703,11 +769,14 @@ class TTFParser
 			$high += (ord($s[$i])<<8) + ord($s[$i+1]);
 			$low += (ord($s[$i+2])<<8) + ord($s[$i+3]);
 		}
+		error_log(sprintf('<<< Exiting CheckSum($s=%s)', is_scalar($s) ? $s : gettype($s)));
 		return pack('nn', $high+($low>>16), $low);
 	}
 
 	function Error($msg)
 	{
+		error_log(sprintf('>>> Entering Error($msg=%s)', is_scalar($msg) ? $msg : gettype($msg)));
+		error_log(sprintf('Throwing Exception from Error($msg=%s)', is_scalar($msg) ? $msg : gettype($msg)));
 		throw new Exception($msg);
 	}
 }

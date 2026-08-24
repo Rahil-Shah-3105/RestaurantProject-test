@@ -30,19 +30,24 @@ if (isset($_POST['submit'])) {
 
 // Function to get the next available account ID
 function getNextAvailableAccountID($conn) {
+	error_log(sprintf('>>> Entering getNextAvailableAccountID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     $sql = "SELECT MAX(account_id) as max_account_id FROM Accounts";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     $next_account_id = $row['max_account_id'] + 1;
+	error_log(sprintf('<<< Exiting getNextAvailableAccountID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     return $next_account_id;
 }
 
 // Function to get the next available Staff ID
 function getNextAvailableStaffID($conn) {
+	error_log(sprintf('>>> Entering getNextAvailableStaffID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     $sql = "SELECT MAX(staff_id) as max_staff_id FROM Staffs";
     $result = mysqli_query($conn, $sql);
+	error_log(sprintf('getNextAvailableStaffID($conn)=%s: find query executed in %s ms', is_scalar($conn) ? $conn : gettype($conn), round((microtime(true) - $__logStart) * 1000)));
     $row = mysqli_fetch_assoc($result);
     $next_staff_id = $row['max_staff_id'] + 1;
+	error_log(sprintf('<<< Exiting getNextAvailableStaffID($conn=%s)', is_scalar($conn) ? $conn : gettype($conn)));
     return $next_staff_id;
 }
 

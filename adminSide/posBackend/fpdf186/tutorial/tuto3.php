@@ -5,6 +5,7 @@ class PDF extends FPDF
 {
 function Header()
 {
+	error_log(sprintf('>>> Entering Header()'));
 	global $title;
 
 	// Arial bold 15
@@ -22,10 +23,12 @@ function Header()
 	$this->Cell($w,9,$title,1,1,'C',true);
 	// Line break
 	$this->Ln(10);
+	error_log(sprintf('<<< Exiting Header()'));
 }
 
 function Footer()
 {
+	error_log(sprintf('>>> Entering Footer()'));
 	// Position at 1.5 cm from bottom
 	$this->SetY(-15);
 	// Arial italic 8
@@ -34,10 +37,12 @@ function Footer()
 	$this->SetTextColor(128);
 	// Page number
 	$this->Cell(0,10,'Page '.$this->PageNo(),0,0,'C');
+	error_log(sprintf('<<< Exiting Footer()'));
 }
 
 function ChapterTitle($num, $label)
 {
+	error_log(sprintf('>>> Entering ChapterTitle($num=%s,$label=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($label) ? $label : gettype($label)));
 	// Arial 12
 	$this->SetFont('Arial','',12);
 	// Background color
@@ -46,10 +51,12 @@ function ChapterTitle($num, $label)
 	$this->Cell(0,6,"Chapter $num : $label",0,1,'L',true);
 	// Line break
 	$this->Ln(4);
+	error_log(sprintf('<<< Exiting ChapterTitle($num=%s,$label=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($label) ? $label : gettype($label)));
 }
 
 function ChapterBody($file)
 {
+	error_log(sprintf('>>> Entering ChapterBody($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Read text file
 	$txt = file_get_contents($file);
 	// Times 12
@@ -61,13 +68,16 @@ function ChapterBody($file)
 	// Mention in italics
 	$this->SetFont('','I');
 	$this->Cell(0,5,'(end of excerpt)');
+	error_log(sprintf('<<< Exiting ChapterBody($file=%s)', is_scalar($file) ? $file : gettype($file)));
 }
 
 function PrintChapter($num, $title, $file)
 {
+	error_log(sprintf('>>> Entering PrintChapter($num=%s,$title=%s,$file=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($title) ? $title : gettype($title), is_scalar($file) ? $file : gettype($file)));
 	$this->AddPage();
 	$this->ChapterTitle($num,$title);
 	$this->ChapterBody($file);
+	error_log(sprintf('<<< Exiting PrintChapter($num=%s,$title=%s,$file=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($title) ? $title : gettype($title), is_scalar($file) ? $file : gettype($file)));
 }
 }
 

@@ -102,6 +102,7 @@ $reservation_id = $_GET['reservation_id'];
         <div class="col-md-6">
         <?php
         function calculateChange(float $paymentAmount, float $GrandTotal) {
+			error_log(sprintf('>>> Entering calculateChange($paymentAmount=%s,$GrandTotal=%s)', is_scalar($paymentAmount) ? $paymentAmount : gettype($paymentAmount), is_scalar($GrandTotal) ? $GrandTotal : gettype($GrandTotal)));
             return $paymentAmount - $GrandTotal;
         }
         

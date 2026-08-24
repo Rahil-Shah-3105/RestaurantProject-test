@@ -150,11 +150,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script>
         // Function to show the message card as a pop-up and start the countdown
         function showPopup() {
+			error_log(sprintf('>>> Entering showPopup()'));
             var messageCard = document.querySelector(".card");
             messageCard.style.display = "block";
+			error_log(sprintf('showPopup(): messageCard → %s', is_scalar($messageCard) ? $messageCard : gettype($messageCard)));
 
             var i = 3;
             var countdownElement = document.getElementById("countdown");
+			error_log(sprintf('showPopup(): countdownElement → %s', is_scalar($countdownElement) ? $countdownElement : gettype($countdownElement)));
             var countdownInterval = setInterval(function() {
                 i--;
                 countdownElement.textContent = i;
@@ -163,6 +166,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     window.location.href = "../panel/staff-panel.php";
                 }
             }, 1000); // 1000 milliseconds = 1 second
+			error_log(sprintf('<<< Exiting showPopup()'));
         }
 
         // Show the message card and start the countdown when the page is loaded
@@ -170,8 +174,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // Function to hide the message card after a delay
         function hidePopup() {
+			error_log(sprintf('>>> Entering hidePopup()'));
+			error_log(sprintf('hidePopup(): messageCard → %s', is_scalar($messageCard) ? $messageCard : gettype($messageCard)));
             var messageCard = document.querySelector(".card");
             messageCard.style.display = "none";
+			error_log(sprintf('<<< Exiting hidePopup()'));
             // Redirect to another page after hiding the pop-up (adjust the delay as needed)
             setTimeout(function () {
                 window.location.href = "../panel/staff-panel.php"; // Replace with your desired URL

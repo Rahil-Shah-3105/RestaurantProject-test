@@ -107,6 +107,7 @@ $currentMonth = date('Y-m');
     google.charts.setOnLoadCallback(mostPurchasedSideChart);
 
     function mostPurchasedChart() {
+		error_log(sprintf('>>> Entering mostPurchasedChart()'));
         const data = google.visualization.arrayToDataTable([
             ['Item Name', 'Total Quantity'],
             <?php
@@ -136,9 +137,12 @@ $currentMonth = date('Y-m');
         };
 
         const chart = new google.visualization.PieChart(document.getElementById('mostPurchased'));
+		error_log(sprintf('mostPurchasedChart(): chart → %s', is_scalar($chart) ? $chart : gettype($chart)));
         chart.draw(data, options);
+		error_log(sprintf('<<< Exiting mostPurchasedChart()'));
     }
     function mostPurchasedDrinksChart() {
+		error_log(sprintf('>>> Entering mostPurchasedDrinksChart()'));
         const data = google.visualization.arrayToDataTable([
             ['Item Name', 'Total Quantity'],
             <?php
@@ -169,9 +173,12 @@ $currentMonth = date('Y-m');
         };
 
         const chart = new google.visualization.PieChart(document.getElementById('mostPurchasedDrinks'));
+		error_log(sprintf('mostPurchasedDrinksChart(): chart → %s', is_scalar($chart) ? $chart : gettype($chart)));
         chart.draw(data, options);
+		error_log(sprintf('<<< Exiting mostPurchasedDrinksChart()'));
     }
     function mostPurchasedMainChart() {
+		error_log(sprintf('>>> Entering mostPurchasedMainChart()'));
         const data = google.visualization.arrayToDataTable([
             ['Item Name', 'Total Quantity'],
             <?php
@@ -202,9 +209,12 @@ $currentMonth = date('Y-m');
         };
 
         const chart = new google.visualization.PieChart(document.getElementById('mostPurchasedMain'));
+		error_log(sprintf('mostPurchasedMainChart(): chart → %s', is_scalar($chart) ? $chart : gettype($chart)));
         chart.draw(data, options);
+		error_log(sprintf('<<< Exiting mostPurchasedMainChart()'));
     }
     function mostPurchasedSideChart() {
+		error_log(sprintf('>>> Entering mostPurchasedSideChart()'));
         const data = google.visualization.arrayToDataTable([
             ['Item Name', 'Total Quantity'],
             <?php
@@ -235,6 +245,8 @@ $currentMonth = date('Y-m');
         };
 
         const chart = new google.visualization.PieChart(document.getElementById('mostPurchasedSide'));
+		error_log(sprintf('mostPurchasedSideChart(): chart → %s', is_scalar($chart) ? $chart : gettype($chart)));
         chart.draw(data, options);
+		error_log(sprintf('<<< Exiting mostPurchasedSideChart()'));
     }
 </script>

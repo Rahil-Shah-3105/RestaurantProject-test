@@ -8,6 +8,7 @@ protected $y0;      // Ordinate of column start
 
 function Header()
 {
+	error_log(sprintf('>>> Entering Header()'));
 	// Page header
 	global $title;
 
@@ -22,28 +23,34 @@ function Header()
 	$this->Ln(10);
 	// Save ordinate
 	$this->y0 = $this->GetY();
+	error_log(sprintf('<<< Exiting Header()'));
 }
 
 function Footer()
 {
+	error_log(sprintf('>>> Entering Footer()'));
 	// Page footer
 	$this->SetY(-15);
 	$this->SetFont('Arial','I',8);
 	$this->SetTextColor(128);
 	$this->Cell(0,10,'Page '.$this->PageNo(),0,0,'C');
+	error_log(sprintf('<<< Exiting Footer()'));
 }
 
 function SetCol($col)
 {
+	error_log(sprintf('>>> Entering SetCol($col=%s)', is_scalar($col) ? $col : gettype($col)));
 	// Set position at a given column
 	$this->col = $col;
 	$x = 10+$col*65;
 	$this->SetLeftMargin($x);
 	$this->SetX($x);
+	error_log(sprintf('<<< Exiting SetCol($col=%s)', is_scalar($col) ? $col : gettype($col)));
 }
 
 function AcceptPageBreak()
 {
+	error_log(sprintf('>>> Entering AcceptPageBreak()'));
 	// Method accepting or not automatic page break
 	if($this->col<2)
 	{
@@ -59,12 +66,14 @@ function AcceptPageBreak()
 		// Go back to first column
 		$this->SetCol(0);
 		// Page break
+		error_log(sprintf('<<< Exiting AcceptPageBreak()'));
 		return true;
 	}
 }
 
 function ChapterTitle($num, $label)
 {
+	error_log(sprintf('>>> Entering ChapterTitle($num=%s,$label=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($label) ? $label : gettype($label)));
 	// Title
 	$this->SetFont('Arial','',12);
 	$this->SetFillColor(200,220,255);
@@ -72,10 +81,12 @@ function ChapterTitle($num, $label)
 	$this->Ln(4);
 	// Save ordinate
 	$this->y0 = $this->GetY();
+	error_log(sprintf('<<< Exiting ChapterTitle($num=%s,$label=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($label) ? $label : gettype($label)));
 }
 
 function ChapterBody($file)
 {
+	error_log(sprintf('>>> Entering ChapterBody($file=%s)', is_scalar($file) ? $file : gettype($file)));
 	// Read text file
 	$txt = file_get_contents($file);
 	// Font
@@ -88,14 +99,17 @@ function ChapterBody($file)
 	$this->Cell(0,5,'(end of excerpt)');
 	// Go back to first column
 	$this->SetCol(0);
+	error_log(sprintf('<<< Exiting ChapterBody($file=%s)', is_scalar($file) ? $file : gettype($file)));
 }
 
 function PrintChapter($num, $title, $file)
 {
+	error_log(sprintf('>>> Entering PrintChapter($num=%s,$title=%s,$file=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($title) ? $title : gettype($title), is_scalar($file) ? $file : gettype($file)));
 	// Add chapter
 	$this->AddPage();
 	$this->ChapterTitle($num,$title);
 	$this->ChapterBody($file);
+	error_log(sprintf('<<< Exiting PrintChapter($num=%s,$title=%s,$file=%s)', is_scalar($num) ? $num : gettype($num), is_scalar($title) ? $title : gettype($title), is_scalar($file) ? $file : gettype($file)));
 }
 }
 

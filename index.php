@@ -28,6 +28,7 @@ if (file_exists('setup_completed.flag')) {
 
     // Execute SQL statements from "restaurantdb.txt"
     function executeSQLFromFile($filename, $link) {
+		error_log(sprintf('>>> Entering executeSQLFromFile($filename=%s,$link=%s)', is_scalar($filename) ? $filename : gettype($filename), is_scalar($link) ? $link : gettype($link)));
         $sql = file_get_contents($filename);
 
         // Execute the SQL statements
@@ -38,6 +39,7 @@ if (file_exists('setup_completed.flag')) {
         } else {
             echo "Error executing SQL statements: " . $link->error;
         }
+		error_log(sprintf('<<< Exiting executeSQLFromFile($filename=%s,$link=%s)', is_scalar($filename) ? $filename : gettype($filename), is_scalar($link) ? $link : gettype($link)));
     }
 
     // Execute SQL statements from "restaurantdb.txt"

@@ -163,8 +163,10 @@ google.charts.load('current', { packages: ['corechart'] });
 google.charts.setOnLoadCallback(paymentMethodCharts);
 
 function paymentMethodCharts() {
+error_log(sprintf('>>> Entering paymentMethodCharts()'));
   // Create the data table for bar chart
   const barChartData = new google.visualization.DataTable();
+error_log(sprintf('paymentMethodCharts(): barChartData → %s', is_scalar($barChartData) ? $barChartData : gettype($barChartData)));
   barChartData.addColumn('string', 'Payment Method');
   barChartData.addColumn('number', 'Revenue');
   barChartData.addRows([
@@ -174,6 +176,7 @@ function paymentMethodCharts() {
 
   // Create the data table for donut chart
   const donutChartData = new google.visualization.DataTable();
+error_log(sprintf('paymentMethodCharts(): donutChartData → %s', is_scalar($donutChartData) ? $donutChartData : gettype($donutChartData)));
   donutChartData.addColumn('string', 'Payment Method');
   donutChartData.addColumn('number', 'Revenue');
   donutChartData.addRows([
@@ -194,10 +197,13 @@ function paymentMethodCharts() {
 
   // Instantiate and draw the charts
   const barChart = new google.visualization.BarChart(document.getElementById('paymentMethodChart'));
+error_log(sprintf('paymentMethodCharts(): barChart → %s', is_scalar($barChart) ? $barChart : gettype($barChart)));
   barChart.draw(barChartData, barChartOptions);
 
   const donutChart = new google.visualization.PieChart(document.getElementById('paymentMethodDonutChart'));
+error_log(sprintf('paymentMethodCharts(): donutChart → %s', is_scalar($donutChart) ? $donutChart : gettype($donutChart)));
   donutChart.draw(donutChartData, donutChartOptions);
+error_log(sprintf('<<< Exiting paymentMethodCharts()'));
 }
 </script>
 
